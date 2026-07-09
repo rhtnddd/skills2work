@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AQUARIUM — 200m 해저 데이터센터 인터랙티브 시각화</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-title">AQUARIUM<br /><span class="nav-team">by 인어공주</span></div>
+  <ul>
+    <li><a href="#scene-0" data-scene="0" class="nav-link active">0. Intro</a></li>
+    <li><a href="#scene-1" data-scene="1" class="nav-link">1. 수압</a></li>
+    <li><a href="#scene-2" data-scene="2" class="nav-link">2. 부식/염도</a></li>
+    <li><a href="#scene-3" data-scene="3" class="nav-link">3. 생물 부착</a></li>
+    <li><a href="#scene-4" data-scene="4" class="nav-link">4. 유지보수</a></li>
+    <li><a href="#scene-5" data-scene="5" class="nav-link">5. 생태계</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- Scene 0: Intro -->
+  <section id="scene-0" class="scene" data-scene="0">
+    <div class="scene-inner">
+      <div class="panel panel-diagram">
+        <div class="diagram-placeholder">
+          <canvas id="intro-canvas" width="280" height="320" class="diagram-canvas diagram-canvas-tall"></canvas>
+          <div class="timeline">
+            <div class="timeline-stage" data-stage="barge">바지선</div>
+            <div class="timeline-arrow">→</div>
+            <div class="timeline-stage" data-stage="crane">크레인</div>
+            <div class="timeline-arrow">→</div>
+            <div class="timeline-stage" data-stage="seafloor">해저</div>
+          </div>
+          <button id="intro-play" class="btn">하강 애니메이션 재생</button>
+        </div>
+      </div>
+      <div class="panel panel-text">
+        <span class="scene-label">SCENE 0 · AQUARIUM</span>
+        <h1>수심 200m에 데이터센터를<br />내리면 어떤 문제가 생기고,<br />그걸 어떻게 막을까</h1>
+        <p>
+          <strong>AQUARIUM</strong>은 해저 <strong>200m</strong> 지점에 데이터센터 캡슐을 설치한다고
+          가정하고, 그때 실제로 발생하는 5가지 문제(수압·부식·생물 부착·유지보수·생태계 영향)를
+          찾아내고 각각의 대응 설계를 제안하는 프로젝트입니다.
+        </p>
+        <p>
+          Microsoft의 Project Natick(수심 35m) 실증 사례를 참고 기준선으로 삼아, 우리 목표
+          수심인 200m에서는 어떤 점이 더 심해지는지 비교합니다. 슬라이더와 버튼을 직접
+          조작하며 원인과 대응 설계가 어떻게 맞물려 있는지 체험해 보세요.
+        </p>
+        <div class="fact-row">
+          <div class="fact"><span class="fact-num">200m</span><span class="fact-desc">AQUARIUM 목표 수심</span></div>
+          <div class="fact"><span class="fact-num">35m</span><span class="fact-desc">Natick 참고 수심</span></div>
+          <div class="fact"><span class="fact-num">5</span><span class="fact-desc">해결해야 할 핵심 문제</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 1: Pressure -->
+  <section id="scene-1" class="scene" data-scene="1">
+    <div class="scene-inner">
+      <div class="panel panel-diagram">
+        <div class="diagram-placeholder">
+          <canvas id="pressure-canvas" width="320" height="220" class="diagram-canvas"></canvas>
+          <div class="svg-readout" id="pressure-readout">21.0 atm</div>
+          <div class="control-row">
+            <label for="depth-slider">수심: <span id="depth-value">200</span> m</label>
+            <input type="range" id="depth-slider" min="0" max="1000" value="200" step="5" />
+          </div>
+          <div id="pressure-warning" class="warning-badge hidden">⚠ 300m 이상: 비용 기하급수적 증가 구간</div>
+          <div class="compare-cards">
+            <div class="compare-card"><h4>Natick</h4><span>35m</span></div>
+            <div class="compare-card highlight"><h4>AQUARIUM</h4><span>200m</span></div>
+            <div class="compare-card"><h4>심해</h4><span>1000m+</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-text">
+        <span class="scene-label">SCENE 1</span>
+        <h2>수압 — 200m는 Natick보다 훨씬 무겁다</h2>
+        <p>
+          수심이 10m 깊어질 때마다 압력은 약 1기압씩 증가합니다. Natick의 35m는 약 4.5기압인
+          반면, AQUARIUM의 목표 수심 <strong>200m</strong>에서는 약 <strong>21기압</strong>—
+          거의 5배에 달하는 압력을 캡슐이 버텨야 합니다.
+        </p>
+        <p>
+          압력용기의 두께와 재료 강도는 이 수치에 맞춰 설계되어야 하며, 300m를 넘어서면
+          비용이 선형이 아니라 기하급수적으로 증가합니다. 슬라이더로 수심을 조절하며
+          캡슐 벽면 두께와 압력 수치가 어떻게 반응하는지 확인해 보세요.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 2: Corrosion -->
+  <section id="scene-2" class="scene" data-scene="2">
+    <div class="scene-inner">
+      <div class="panel panel-diagram">
+        <div class="diagram-placeholder">
+          <canvas id="corrosion-canvas" width="320" height="220" class="diagram-canvas"></canvas>
+          <div class="control-row material-options">
+            <label><input type="radio" name="material" value="steel" /> 일반강</label>
+            <label><input type="radio" name="material" value="coated" checked /> 스테인리스+코팅</label>
+            <label><input type="radio" name="material" value="anode" /> +아노드 방식장치</label>
+          </div>
+          <div class="control-row">
+            <button id="corrosion-play" class="btn">0~10년 타임랩스 재생</button>
+            <span id="corrosion-year">0년차</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-text">
+        <span class="scene-label">SCENE 2</span>
+        <h2>부식/염도 — 해수와 전자장비를 분리하라</h2>
+        <p>
+          해수는 강력한 전해질로 금속을 빠르게 부식시킵니다. 핵심 대응은 &ldquo;완전 밀폐
+          설계&rdquo;입니다 — 캡슐 외피만 해수에 노출되고, 내부는 건조 질소로 채워
+          전자장비가 습기와 염분에 전혀 닿지 않도록 합니다.
+        </p>
+        <p>재질 옵션을 바꿔가며 타임랩스를 재생하면, 코팅과 아노드 방식장치가 부식 속도를
+          얼마나 늦추는지 비교할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 3: Biofouling -->
+  <section id="scene-3" class="scene" data-scene="3">
+    <div class="scene-inner">
+      <div class="panel panel-diagram">
+        <div class="diagram-placeholder">
+          <canvas id="biofouling-canvas" width="320" height="200" class="diagram-canvas"></canvas>
+          <div class="control-row">
+            <label for="months-slider">경과: <span id="months-value">0</span>개월</label>
+            <input type="range" id="months-slider" min="0" max="24" value="0" step="1" />
+          </div>
+          <div class="control-row material-options">
+            <label><input type="radio" name="cleaning" value="none" /> 없음</label>
+            <label><input type="radio" name="cleaning" value="coating" checked /> 방오코팅</label>
+            <label><input type="radio" name="cleaning" value="robot" /> 청소 로봇</label>
+            <label><input type="radio" name="cleaning" value="copper" /> 구리합금</label>
+          </div>
+          <div id="biofouling-caption" class="caption-box">코팅이 생물 부착 속도를 늦추고 있어요</div>
+          <svg id="efficiency-graph" viewBox="0 0 300 100" class="line-graph">
+            <line x1="0" y1="99" x2="300" y2="99" stroke="#3a4f66" stroke-width="1" />
+            <line id="robot-fail-marker" x1="0" y1="0" x2="0" y2="100" stroke="#ff6b4a" stroke-width="1" stroke-dasharray="4,3" class="hidden" />
+            <path id="efficiency-path" d="M0,10 L300,10" stroke="#ffb84d" stroke-width="2" fill="none" />
+          </svg>
+          <div class="graph-label">열교환 효율(%)</div>
+        </div>
+      </div>
+      <div class="panel panel-text">
+        <span class="scene-label">SCENE 3</span>
+        <h2>생물 부착 — 따개비가 냉각을 방해한다</h2>
+        <p>
+          해저에 고정된 구조물은 따개비 등 해양생물이 자연스럽게 달라붙습니다. 표면에
+          생물막이 쌓이면 캡슐의 열교환 효율이 떨어지고, 냉각 성능 저하로 이어집니다.
+        </p>
+        <p>
+          실제로 Jotun HullSkater, HullBUG 같은 청소 로봇이 선박·해상 구조물에 쓰이고
+          있어서, 캡슐 표면에 로봇을 붙이는 것도 기술적으로는 가능합니다. 다만 로봇도
+          모터·바퀴 같은 기계 부품으로 이루어져 있어, <strong>결국 로봇 자체가 고장 났을 때
+          누가 고치느냐</strong>는 문제가 그대로 남습니다.
+        </p>
+        <p>
+          &ldquo;청소 로봇&rdquo; 옵션을 선택하고 개월 슬라이더를 끝까지 움직여 보세요.
+          한동안은 따개비가 거의 안 붙지만, 로봇이 고장 나는 시점부터는 아무도 청소를
+          못 해서 오히려 코팅보다 더 빠르게 나빠집니다.
+        </p>
+        <p>
+          실제 Natick 프로젝트가 선택한 방법은 <strong>구리-니켈 합금</strong>입니다.
+          구리가 바닷물에 닿으면 구리 이온을 계속 내보내는데, 이게 따개비·홍합에게는
+          독성이라 애초에 달라붙질 못합니다. 움직이는 부품도, 전력도 필요 없이 재질 자체가
+          계속 작동하기 때문에 &ldquo;고장&rdquo; 자체가 없습니다 — 대신 스틸보다 재료비가
+          비쌉니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 4: Maintenance -->
+  <section id="scene-4" class="scene" data-scene="4">
+    <div class="scene-inner">
+      <div class="panel panel-diagram">
+        <div class="diagram-placeholder">
+          <div class="compare-cards mini">
+            <div class="compare-card">
+              <h4>🏢 육상 데이터센터</h4>
+              <p>서버 고장 → 기술자가 직접 가서 부품을 교체해요</p>
+            </div>
+            <div class="compare-card highlight">
+              <h4>🌊 AQUARIUM (200m)</h4>
+              <p>사람이 못 들어가요 🚫 → 소프트웨어가 대신 처리해요</p>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-item"><i class="dot dot-normal"></i>정상</span>
+            <span class="legend-item"><i class="dot dot-failed"></i>고장(격리됨)</span>
+            <span class="legend-item"><i class="dot dot-overload"></i>부하 이전 중</span>
+          </div>
+
+          <div class="uptime-readout">전체 가동률: <span id="uptime-value">100.0</span>%</div>
+          <div id="node-grid" class="node-grid"></div>
+
+          <div id="maintenance-caption" class="caption-box">👉 서버(사각형)를 하나 클릭해서 고장을 내보세요</div>
+          <button id="reset-nodes" class="btn">초기화</button>
+        </div>
+      </div>
+      <div class="panel panel-text">
+        <span class="scene-label">SCENE 4</span>
+        <h2>유지보수 — 못 고치니까, 안 고쳐도 되게 만든다</h2>
+        <p>
+          이 사각형 하나하나가 서버 한 대예요. AQUARIUM은 <strong>200m</strong> 해저에 있어서
+          서버가 고장 나도 사람이 내려가 부품을 갈아끼울 수 없습니다. 그래서 해결 방법은
+          &ldquo;안 고장 나게&rdquo;가 아니라 &ldquo;고장 나도 서비스는 멈추지 않게&rdquo;
+          설계하는 것입니다.
+        </p>
+        <ol class="step-list">
+          <li>서버 한 대가 고장 난다</li>
+          <li>시스템이 자동으로 그 서버만 격리한다 (회색)</li>
+          <li>바로 옆 서버들이 그 몫의 작업을 나눠 맡는다 (주황색)</li>
+          <li>전체 가동률은 조금만 떨어지고 서비스는 계속된다</li>
+        </ol>
+        <p>왼쪽 그리드에서 서버를 여러 개 클릭해 보면서, 고장이 늘어나도 가동률이 급격히
+          떨어지지 않는 이유를 직접 확인해 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scene 5: Ecosystem -->
+  <section id="scene-5" class="scene" data-scene="5">
+    <div class="scene-inner">
+      <div class="panel panel-diagram">
+        <div class="diagram-placeholder">
+          <canvas id="ecosystem-canvas" width="320" height="240" class="diagram-canvas"></canvas>
+          <div class="control-row">
+            <label for="radius-slider">영향 반경: <span id="radius-value">5</span> m</label>
+            <input type="range" id="radius-slider" min="0" max="50" value="5" step="1" />
+          </div>
+          <div id="ecosystem-caption" class="caption-box">✅ Natick 실측 범위 내 (35m 수심, 캡슐 인근 수 m)</div>
+          <div class="ref-note">
+            📎 출처: Project Natick 환경 모니터링 보고서(Microsoft, 2018~2020) — 캡슐 인근에서 상승한
+            수온은 <strong>표면에서 몇 m만 벗어나면 주변 해수와 거의 구별되지 않는 수준</strong>으로
+            빠르게 희석됐다고 보고됨. ⚠ 단, 이는 <strong>수심 35m</strong>에서의 실측치이며,
+            AQUARIUM의 목표 수심인 200m에 대한 실측 자료는 없어 10m 이후 구간은 참고용 가정치입니다.
+          </div>
+          <div class="eia-cards">
+            <div class="eia-card"><h4>소음</h4><p>펌프/전자기기 저주파 소음</p></div>
+            <div class="eia-card"><h4>전자기장</h4><p>전력 케이블 주변 EMF</p></div>
+            <div class="eia-card"><h4>수온</h4><p>열 배출로 인한 국소 수온 변화</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-text">
+        <span class="scene-label">SCENE 5</span>
+        <h2>생태계 영향 — 배출된 열은 어디로 가는가</h2>
+        <p>
+          캡슐은 운영 중 발생하는 열을 해수로 방출합니다. Microsoft가 Natick 캡슐(수심 35m)
+          주변 수온을 실제로 모니터링한 결과, 온배수는 캡슐에서 <strong>몇 m만 벗어나면
+          주변 해수와 온도차가 거의 사라지는</strong> 것으로 보고되었습니다.
+        </p>
+        <p>
+          다만 이 수치는 35m에서 측정된 값이고, AQUARIUM이 목표로 하는 200m 심해에서는
+          수온이 더 낮고 해류 흐름도 달라 열이 얼마나 멀리 퍼질지 실측된 적이 없습니다.
+          그래서 슬라이더의 0~10m는 Natick 실측 범위, 그 이상은 &ldquo;심해에서는 더 퍼질 수도
+          있다&rdquo;는 보수적 가정 구간으로 나눠 표시합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
